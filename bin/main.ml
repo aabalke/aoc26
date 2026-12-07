@@ -1,1 +1,1 @@
-let () = Advent_of_code.Days.day2 ()
+let () = Advent_of_code.Days.day3 ()

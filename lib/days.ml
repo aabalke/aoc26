@@ -79,4 +79,42 @@ let day2 () =
 
     ) 0 seq in
 
-    printf "Cnt %d\n" cnt;
+    printf "Cnt %d\n" cnt
+
+let day3 () = 
+    let f = Sys.argv.(1) in
+
+    let coords = 
+        Shared.read_lines f
+        |> List.mapi (fun y line -> 
+            String.to_seq line
+            |> Seq.mapi (fun x ch -> if ch = '#' then Some x else None)
+            |> Seq.filter_map Fun.id
+            |> List.of_seq
+        )
+    in
+
+    let cnt = ref 0 in
+    List.iteri (fun y1 line ->
+        List.iteri (fun x1i x1 ->
+            List.filteri (fun i x -> i > x1i) line
+            |> List.iteri (fun i x2 -> 
+
+                match List.nth_opt coords (x2 - x1 + y1) with
+                | Some y ->
+
+                    let matches = List.fold_left (fun matches x ->
+                        if x == x1 || x == x2 then matches + 1 else matches
+                    ) 0 y
+                    in
+
+                    if matches == 2 then cnt := !cnt + 1;
+
+
+                | None -> ()
+            )
+        ) line;
+
+    ) coords;
+
+    printf "cnt %d" !cnt
